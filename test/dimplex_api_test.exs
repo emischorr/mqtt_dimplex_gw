@@ -7,12 +7,9 @@ defmodule DimplexApiTest do
   alias MqttDimplexGw.Dimplex.API
   alias MqttDimplexGw.Dimplex.API.ProdHost
 
-  defmock(MqttDimplexGw.Dimplex.API.TestHost, for: MqttDimplexGw.Dimplex.API.Host)
-  Application.put_env(:mqtt_dimplex_gw, :dimplex_host_impl, MqttDimplexGw.Dimplex.API.TestHost)
-
   setup do
     bypass = Bypass.open()
-    url = "http://127.0.0.1:#{bypass.port()}/api"
+    url = "http://127.0.0.1:#{bypass.port}/api"
     expect(MqttDimplexGw.Dimplex.API.TestHost, :base_url, fn -> url end)
     {:ok, bypass: bypass}
   end

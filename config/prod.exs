@@ -1,5 +1,5 @@
 import Config
 
-config :logger, :console,
-  level: :info,
-  format: "[$date] [$time] [$level] $message\n"
+config :logger, level: :info
+
+config :logger, :default_formatter, format: "[$date] [$time] [$level] $message\n"

@@ -10,7 +10,7 @@ defmodule MqttDimplexGw.Mqtt.HandlerTest do
 
   setup do
     bypass = Bypass.open()
-    expect(TestHost, :base_url, fn -> "http://127.0.0.1:#{bypass.port()}/api" end)
+    expect(TestHost, :base_url, fn -> "http://127.0.0.1:#{bypass.port}/api" end)
 
     Bypass.stub(bypass, "PUT", "/api/heatingunit/WW/temperature", fn conn ->
       conn

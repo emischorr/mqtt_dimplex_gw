@@ -1,5 +1,5 @@
 defmodule MqttDimplexGw.Mqtt.Handler do
-  use Tortoise.Handler
+  use Tortoise311.Handler
 
   require Logger
 

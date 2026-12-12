@@ -29,11 +29,11 @@ defmodule MqttDimplexGw.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:tortoise, "~> 0.10"},
-      {:tesla, "~> 1.4"},
-      {:jason, ">= 1.0.0"},
-      {:mint, "~> 1.0"},
-      {:mox, "~> 1.0", only: :test},
+      {:tortoise311, "~> 0.12.3"},
+      {:tesla, "~> 1.23"},
+      {:jason, "~> 1.4"},
+      {:mint, "~> 1.11"},
+      {:mox, "~> 1.3", only: :test},
       {:bypass, "~> 2.1", only: :test}
     ]
   end

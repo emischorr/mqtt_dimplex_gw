@@ -9,6 +9,6 @@ defmodule DimplexMappingTest do
     test "returns warmwater status", do: assert "warmwater" == Mapping.status_name(0.4)
     test "returns cooling status", do: assert "cooling" == Mapping.status_name(0.5)
     test "returns locked status", do: assert "locked" == Mapping.status_name(3)
-    test "returns unknown status", do: assert "unkown" == Mapping.status_name(20)
+    test "returns unknown status", do: assert "unknown" == Mapping.status_name(20)
   end
 end

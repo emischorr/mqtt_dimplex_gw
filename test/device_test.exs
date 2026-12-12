@@ -9,7 +9,7 @@ defmodule MqttDimplexGw.DeviceTest do
 
   setup do
     bypass = Bypass.open()
-    expect(TestHost, :base_url, fn -> "http://127.0.0.1:#{bypass.port()}/api" end)
+    expect(TestHost, :base_url, fn -> "http://127.0.0.1:#{bypass.port}/api" end)
 
     original_adapter = Application.get_env(:tesla, :adapter)
     Application.put_env(:tesla, :adapter, {Tesla.Adapter.Mint, timeout: 50})
@@ -40,5 +40,9 @@ defmodule MqttDimplexGw.DeviceTest do
       end)
 
     assert log =~ "Timed out fetching groups endpoint"
+
+    # the client gave up on the slow request, so cowboy shuts the stub's handler
+    # down with :shutdown; that is expected here, so don't let Bypass fail the test
+    Bypass.pass(bypass)
   end
 end

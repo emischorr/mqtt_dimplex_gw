@@ -1,10 +1,6 @@
 import Config
 
-config :logger,
-  backends: [:console]
-
-config :logger, :console,
-  level: :info
+config :logger, level: :info
 
 config :tesla, adapter: {Tesla.Adapter.Mint, timeout: 5_000}
 
