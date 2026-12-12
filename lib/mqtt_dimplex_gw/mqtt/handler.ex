@@ -33,27 +33,34 @@ defmodule MqttDimplexGw.Mqtt.Handler do
     case {List.last(topic), payload} do
       {"warmwater_target_temp", temp} ->
         Dimplex.ww_temp(temp)
-        Device.refresh()
+        refresh_device()
 
       {"heating_offset", offset} ->
         offset
         |> String.to_integer()
         |> Dimplex.heating_offset()
 
-        Device.refresh()
+        refresh_device()
 
       {"operation_mode", mode} ->
         mode
         |> String.to_integer()
         |> Dimplex.operation_mode()
 
-        Device.refresh()
+        refresh_device()
 
       {key, payload} ->
         Logger.warning("Setting #{key} is not supported for payload: #{payload}")
     end
 
     {:ok, state}
+  end
+
+  defp refresh_device do
+    Device.refresh()
+  catch
+    :exit, reason ->
+      Logger.warning("Device refresh timed out: #{inspect(reason)}")
   end
 
   def subscription(:up, topic, state) do
