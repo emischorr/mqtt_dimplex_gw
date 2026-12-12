@@ -1,7 +1,7 @@
 version: "2"
 services:
   mqtt_dimplex_gw:
-    image: emischorr/mqtt_dimplex_gw:latest
+    image: ghcr.io/emischorr/mqtt_dimplex_gw:latest
     restart: unless-stopped
     environment:
       - DIMPLEX_HOST=

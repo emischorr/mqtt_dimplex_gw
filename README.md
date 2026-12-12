@@ -11,6 +11,10 @@ This project is not associated with Glen Dimplex.
 
 ## Docker Setup
 
+The docker image is built by GitHub Actions on every push to `main` and published at
+[`ghcr.io/emischorr/mqtt_dimplex_gw`](https://github.com/emischorr/mqtt_dimplex_gw/pkgs/container/mqtt_dimplex_gw)
+(tags: `latest` and `sha-<short commit sha>`, for `linux/amd64` and `linux/arm64`).
+
 The following command will pull the latest docker image and start the service in the background.
 Ensure that you have replaced or set the environment variables accordingly.
 
@@ -20,7 +24,7 @@ docker run -d \
 -e MQTT_USER=$MQTT_USER \
 -e MQTT_PW=$MQTT_PW \
 -e DIMPLEX_HOST=$DIMPLEX_HOST \
-emischorr/mqtt_dimplex_gw:latest
+ghcr.io/emischorr/mqtt_dimplex_gw:latest
 ```
 
 You can also use the docker-compose file.
