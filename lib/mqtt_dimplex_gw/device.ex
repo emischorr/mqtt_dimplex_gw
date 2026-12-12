@@ -51,6 +51,9 @@ defmodule MqttDimplexGw.Device do
       {:error, {:error, %Mint.TransportError{reason: reason}}} ->
         Logger.warning("Error fetching groups endpoint: #{inspect(reason)}")
         # TODO: sent mqtt status update
+
+      {:error, {:error, :timeout}} ->
+        Logger.warning("Timed out fetching groups endpoint, will retry next interval")
     end
   end
 end
